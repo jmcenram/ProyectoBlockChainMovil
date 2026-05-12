@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Validacion Documentos</string>
+    <string name="scan_qr">Escanea el QR</string>
+    <string name="valid">DOCUMENTO VÁLIDO</string>
+    <string name="invalid">DOCUMENTO NO VÁLIDO</string>
+    <string name="issuer">Emisor</string>
+    <string name="date">Fecha</string>
+    <string name="tap_to_scan">Toca la pantalla para escanear otro</string>
+    <string name="invalid_date">Fecha inválida</string>
+    <string name="unknown">Desconocido</string>
+</resources>
