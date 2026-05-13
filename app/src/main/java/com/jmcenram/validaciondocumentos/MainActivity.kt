@@ -60,6 +60,9 @@ class MainActivity : ComponentActivity() {
         ActivityResultContracts.RequestPermission()
     ) {}
 
+    /**
+     * Inicializa la actividad, solicita permiso de camara si es necesario y monta la UI principal.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -80,6 +83,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Libera los recursos asociados al escaner cuando la actividad se destruye.
+     */
     override fun onDestroy() {
         super.onDestroy()
         cameraExecutor.shutdown()
@@ -88,6 +94,9 @@ class MainActivity : ComponentActivity() {
 
     // ================= NAV =================
 
+    /**
+     * Define la navegacion entre la pantalla de escaneo y la pantalla de resultado.
+     */
     @Composable
     fun AppNavigation() {
         val navController = rememberNavController()
@@ -115,6 +124,11 @@ class MainActivity : ComponentActivity() {
 
     // ================= SCANNER =================
 
+    /**
+     * Muestra la previsualizacion de camara e inicia el analisis del QR.
+     *
+     * @param onResult callback que recibe el resultado procesado del QR.
+     */
     @Composable
     fun ScannerScreen(onResult: (String) -> Unit) {
 
@@ -171,6 +185,9 @@ class MainActivity : ComponentActivity() {
 
     // ================= FEEDBACK =================
 
+    /**
+     * Reproduce vibracion y sonido para confirmar la deteccion de un QR.
+     */
     @RequiresPermission(Manifest.permission.VIBRATE)
     private fun feedbackScan() {
         try {
@@ -198,6 +215,11 @@ class MainActivity : ComponentActivity() {
 
     private var qrProcesado = false
 
+    /**
+     * Configura CameraX y analiza cada frame hasta detectar un codigo QR.
+     *
+     * @param onResult callback que recibe el resultado procesado del QR.
+     */
     private fun startCamera(onResult: (String) -> Unit) {
 
         qrProcesado = false
@@ -266,6 +288,13 @@ class MainActivity : ComponentActivity() {
     }
 
     // ================= PROCESAR QR =================
+
+    /**
+     * Extrae los datos del QR, consulta blockchain y construye la respuesta para la UI.
+     *
+     * @param qr contenido bruto leido desde el codigo QR.
+     * @param onResult callback que recibe el resultado final serializado en JSON.
+     */
     private fun procesarQR(qr: String, onResult: (String) -> Unit) {
 
         try {
@@ -287,7 +316,7 @@ class MainActivity : ComponentActivity() {
             val chainId = json.optLong("cid")
             val entidadesRaw = json.optString("e")
 
-            // FIX IMPORTANTE AQUÍ
+            // Construye el mapa de entidades usando la direccion como clave.
             val entidadesMap = mutableMapOf<String, String>()
 
             if (entidadesRaw.isNotEmpty()) {
@@ -321,7 +350,7 @@ class MainActivity : ComponentActivity() {
                 return
             }
 
-            // 🔗 BLOCKCHAIN THREAD SEGURO
+            // Ejecuta la consulta blockchain fuera del hilo principal.
             Thread {
                 try {
                     val service = BlockchainService()
@@ -394,6 +423,12 @@ class MainActivity : ComponentActivity() {
 
     // ================= DECOMPRESS =================
 
+    /**
+     * Intenta descomprimir una cadena codificada en Base64 usando inflater.
+     *
+     * @param data contenido de entrada posiblemente comprimido.
+     * @return el contenido descomprimido o la cadena original si no puede descomprimirse.
+     */
     fun decompress(data: String): String {
         return try {
 
@@ -425,6 +460,12 @@ class MainActivity : ComponentActivity() {
 
     // ================= RESULT =================
 
+    /**
+     * Muestra el resultado de validacion y vuelve automaticamente a la pantalla de escaneo.
+     *
+     * @param data resultado serializado en JSON.
+     * @param navController controlador de navegacion usado para volver al escaner.
+     */
     @Composable
     fun ResultScreen(data: String, navController: NavController) {
 

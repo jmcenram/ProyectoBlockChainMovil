@@ -54,7 +54,7 @@ class BlockchainService {
             resultado
 
         } catch (e: Exception) {
-            Log.e("BLOCKCHAIN", "💥 Error verificarDocumento", e)
+            Log.e("BLOCKCHAIN", "Error verificarDocumento", e)
             false
         }
     }
@@ -72,7 +72,7 @@ class BlockchainService {
 
         try {
 
-            // 🔹 VALIDACIONES
+            // Validaciones de entrada.
             if (hash.isBlank() || contractAddress.isBlank() || rpcUrl.isBlank()) {
                 Log.e("BLOCKCHAIN", "Parámetros inválidos")
                 return null
@@ -82,7 +82,7 @@ class BlockchainService {
             Log.i("BLOCKCHAIN", "Contrato: $contractAddress")
             Log.i("BLOCKCHAIN", "RPC: $rpcUrl")
 
-            // 🔹 CONEXIÓN
+            // Conexion al nodo RPC.
             val web3j = Web3j.build(HttpService(rpcUrl))
             val version = web3j.web3ClientVersion().send()
 
@@ -97,7 +97,7 @@ class BlockchainService {
                 DefaultGasProvider()
             )
 
-            // 🔹 HASH
+            // Conversion del hash al formato bytes32.
             val hashBytes = hexToBytes32(hash) ?: return null
 
             Log.i("BLOCKCHAIN", "Llamando a obtenerDocumento...")
@@ -129,7 +129,7 @@ class BlockchainService {
     }
 
     // ===============================
-    // 🔧 UTIL
+    // UTIL
     // ===============================
     private fun hexToBytes32(hash: String): ByteArray? {
         return try {

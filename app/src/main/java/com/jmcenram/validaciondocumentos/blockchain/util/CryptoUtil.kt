@@ -13,7 +13,7 @@ object CryptoUtil {
 
         val decoded = Base64.decode(encryptedData, Base64.DEFAULT)
 
-        // 🔑 Extraer IV (primeros 16 bytes)
+        // Extrae el IV desde los primeros 16 bytes del payload cifrado.
         val iv = decoded.copyOfRange(0, 16)
         val cipherText = decoded.copyOfRange(16, decoded.size)
 
